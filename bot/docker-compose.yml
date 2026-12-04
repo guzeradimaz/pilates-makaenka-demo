@@ -1,0 +1,20 @@
+services:
+  bot:
+    build: .
+    container_name: pilates-makaenka-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_PATH: /data/pilates.db
+    ports:
+      - "127.0.0.1:8825:8825"
+    volumes:
+      - bot-data:/data
+      # правите config.json на сервере -> docker compose restart, пересборка не нужна
+      - ./config.json:/app/config.json:ro
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  bot-data:
